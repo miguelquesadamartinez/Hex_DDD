@@ -20,11 +20,11 @@
 ┌─────────────────────────────────────────────────────────────────┐
 │                                                                 │
 │                        APLICACIÓN                               │
-│                   ✅ Depende solo del Dominio                   │
+│                   ✅ Depende solo del Dominio                  │
 │                                                                 │
-│  • Casos de Uso (CreateUserUseCase, GetUserUseCase, etc.)      │
+│  • Casos de Uso (CreateUserUseCase, GetUserUseCase, etc.)       │
 │  • DTOs de Request/Response                                     │
-│  • Orquestación de lógica de aplicación                        │
+│  • Orquestación de lógica de aplicación                         │
 │                                                                 │
 └─────────────────────────────┬───────────────────────────────────┘
                               │
@@ -37,7 +37,7 @@
 │                                                                 │
 │  • Controllers HTTP                                             │
 │  • Modelos Eloquent                                             │
-│  • Repositorios Concretos (EloquentUserRepository)             │
+│  • Repositorios Concretos (EloquentUserRepository)              │
 │  • Configuración de Laravel                                     │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘
@@ -62,12 +62,12 @@
 ┌─────────────────────────────────────────────────────────────┐
 │                    CAPA DE INFRAESTRUCTURA                  │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │            UserController (HTTP Adapter)             │  │
-│  │                                                      │  │
-│  │  2. Valida datos HTTP con Laravel Validator        │  │
-│  │  3. Crea CreateUserRequest (DTO)                    │  │
-│  └──────────────────────┬───────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │            UserController (HTTP Adapter)             │   │
+│  │                                                      │   │
+│  │  2. Valida datos HTTP con Laravel Validator          │   │
+│  │  3. Crea CreateUserRequest (DTO)                     │   │
+│  └──────────────────────┬───────────────────────────────┘   │
 │                         │                                   │
 └─────────────────────────┼───────────────────────────────────┘
                           │
@@ -76,19 +76,19 @@
 ┌─────────────────────────────────────────────────────────────┐
 │                     CAPA DE APLICACIÓN                      │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │              CreateUserUseCase                       │  │
-│  │                                                      │  │
-│  │  5. Crea Value Objects (Email, UserName)           │  │
-│  │     → Validación automática en constructores        │  │
-│  │                                                      │  │
-│  │  6. Verifica regla de negocio:                      │  │
-│  │     → ¿Email ya existe?                             │  │
-│  │                                                      │  │
-│  │  7. Crea entidad User del dominio                   │  │
-│  │                                                      │  │
-│  │  8. Llama a repository->save()                      │  │
-│  └──────────────┬───────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │              CreateUserUseCase                       │   │
+│  │                                                      │   │
+│  │  5. Crea Value Objects (Email, UserName)             │   │
+│  │     → Validación automática en constructores         │   │
+│  │                                                      │   │
+│  │  6. Verifica regla de negocio:                       │   │
+│  │     → ¿Email ya existe?                              │   │
+│  │                                                      │   │
+│  │  7. Crea entidad User del dominio                    │   │
+│  │                                                      │   │
+│  │  8. Llama a repository->save()                       │   │
+│  └──────────────┬───────────────────────────────────────┘   │
 │                 │                                           │
 └─────────────────┼───────────────────────────────────────────┘
                   │
@@ -97,20 +97,20 @@
 ┌─────────────────────────────────────────────────────────────┐
 │                       CAPA DE DOMINIO                       │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │          UserRepositoryInterface (Puerto)            │  │
-│  │                                                      │  │
-│  │  • Define el contrato: save(User $user): void      │  │
-│  │  • No sabe CÓMO se implementa                       │  │
-│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │          UserRepositoryInterface (Puerto)            │   │
+│  │                                                      │   │
+│  │  • Define el contrato: save(User $user): void        │   │
+│  │  • No sabe CÓMO se implementa                        │   │
+│  └──────────────────────────────────────────────────────┘   │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │                   Entidad User                       │  │
-│  │                                                      │  │
-│  │  • Contiene lógica de negocio                       │  │
-│  │  • changeName(), changeEmail()                      │  │
-│  │  • Valida invariantes del dominio                   │  │
-│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │                   Entidad User                       │   │
+│  │                                                      │   │
+│  │  • Contiene lógica de negocio                        │   │
+│  │  • changeName(), changeEmail()                       │   │
+│  │  • Valida invariantes del dominio                    │   │
+│  └──────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
                   │
                   │ La infraestructura implementa
@@ -118,12 +118,12 @@
 ┌─────────────────────────────────────────────────────────────┐
 │                  CAPA DE INFRAESTRUCTURA                    │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐  │
-│  │   EloquentUserRepository (Implementación concreta)   │  │
-│  │                                                      │  │
-│  │  9. Convierte User a UserModel (Eloquent)          │  │
-│  │  10. UserModel::updateOrCreate()                    │  │
-│  └──────────────┬───────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │   EloquentUserRepository (Implementación concreta)   │   │
+│  │                                                      │   │
+│  │  9. Convierte User a UserModel (Eloquent)            │   │
+│  │  10. UserModel::updateOrCreate()                     │   │
+│  └──────────────┬───────────────────────────────────────┘   │
 │                 │                                           │
 └─────────────────┼───────────────────────────────────────────┘
                   │
