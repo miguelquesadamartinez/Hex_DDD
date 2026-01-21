@@ -1,0 +1,9 @@
+phpunit.xml.dist
+Homestead.json
+Homestead.yaml
+auth.json
+.phpunit.cache
+.phpunit.result.cache
+/.fleet
+/.idea
+/.vscode

@@ -1,0 +1,79 @@
+version: "3.8"
+
+services:
+  # Servicio de la aplicación Laravel
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hex-ddd-app
+    container_name: hex-ddd-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    networks:
+      - hex-ddd-network
+    depends_on:
+      - mysql
+
+  # Servidor web Nginx
+  nginx:
+    image: nginx:alpine
+    container_name: hex-ddd-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - hex-ddd-network
+    depends_on:
+      - app
+
+  # Base de datos MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: hex-ddd-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-hex_ddd_users}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root_password}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-root_password}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
+    ports:
+      - "3306:3306"
+    networks:
+      - hex-ddd-network
+
+  # phpMyAdmin para gestionar la base de datos
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: hex-ddd-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 1
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root_password}
+    ports:
+      - "8080:80"
+    networks:
+      - hex-ddd-network
+    depends_on:
+      - mysql
+
+networks:
+  hex-ddd-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
+    driver: local
