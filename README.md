@@ -124,11 +124,11 @@ Hex_DDD/
 │   ├── Domain/                          # ⭐ CAPA DE DOMINIO
 │   │   └── User/
 │   │       ├── Entity/                  # Entidades del dominio
-│   │       │   └── User.php            # Entidad principal: Usuario
+│   │       │   └── User.php             # Entidad principal: Usuario
 │   │       ├── ValueObject/             # Value Objects
-│   │       │   ├── UserId.php          # ID único (UUID)
-│   │       │   ├── Email.php           # Email validado
-│   │       │   └── UserName.php        # Nombre validado
+│   │       │   ├── UserId.php           # ID único (UUID)
+│   │       │   ├── Email.php            # Email validado
+│   │       │   └── UserName.php         # Nombre validado
 │   │       ├── Repository/              # Puerto de Salida
 │   │       │   └── UserRepositoryInterface.php
 │   │       └── Exception/               # Excepciones de dominio
